@@ -8,12 +8,10 @@ The use of pRUMatriculas requires a file which contains the information of all t
 - File filter variable: A `String` variable with the name `file_filter_string`. This `String` will serve as the filter for the file dialogue when the user is selecting the file. By default, it is set to `'*.json'`. May be left as an empty `String` if no filter is desired.
 - Create Dictionaries function: a function called `create_dicts` which takes the file's path as a `String` parameter. Everything the script does will be inside this function.
 
-- (Optional) Invalid file detection: It is highly recommended for the function to check the validity of the selected file. This will prevent the application from crashing when an invalid file is selected. If the file is invalid, call `files.invalid_file_loaded.emit()`.
+- (Optional) Invalid file detection: It is highly recommended for the function to check the validity of the selected file. This will prevent the application from crashing when an invalid file is selected. If the file is invalid, call `files.invalid_file_loaded.emit()`. The rest of the actions the function must do should only happen if the file is found to be valid.
 
-- Invalid file detection: The application must read the file, and determine if it is in the desired format. If the file's format is invalid, the script must emit a signal via the function `files.invalid_file_loaded.emit()`.
-- Valid files:
-  - The script must emit the following functions in order:
-`gs.clear_courses()`, `files.save_data_file_path("file_path")`, `gs.data_title_set.emit(Title:String)`. This title may be left as an empty `String`
+- The function must call the following functions in order:
+  - `gs.clear_courses()`, `files.save_data_file_path("file_path")`, `gs.data_title_set.emit(Title:String)`. This title may be left as an empty `String`
   - 
 
 gs.course_info_by_subject = 
