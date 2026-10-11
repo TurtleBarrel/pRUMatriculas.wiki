@@ -12,8 +12,8 @@ The use of pRUMatriculas requires a file which contains the information of all t
 
 - The function must call the following functions in order:
   - `gs.clear_courses()`
-  - `files.save_data_file_path(file_path)`. The `file_path` argument given to this function must be the same file path given to the `create_dicts` function.
-  - `gs.data_title_set.emit(title:String)`. The `title` argument may be an empty `String`.
+  - `files.save_data_file_path(file_path)`. The `file_path` argument given to this function must be the same file path `String` given to the `create_dicts` function.
+  - `gs.data_title_set.emit(title)`. The `title` argument is a `String` of the name of the semester for which the data file holds the data. It may be an empty `String`.
   - 
 
 gs.course_info_by_subject = 
