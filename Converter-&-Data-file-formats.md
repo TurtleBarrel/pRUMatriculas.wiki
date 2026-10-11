@@ -9,11 +9,9 @@ The use of pRUMatriculas requires a file which contains all the course informati
 - Invalid file detection: The application must read the file, and determine if it is in the desired format. If the file's format is invalid, the script must emit a signal via the function `files.invalid_file_loaded.emit()`.
 - Valid files:
   - The script must emit the following functions in order:
-`gs.clear_courses()`, `files.save_data_file_path("file_path")`
+`gs.clear_courses()`, `files.save_data_file_path("file_path")`, `gs.data_title_set.emit(Title:String)`. This title may be left as an empty `String`
+  - 
 
-gs.clear_courses
-files.save_data_file_path(file_path)
-gs.data_title_set.emit('')
 gs.course_info_by_subject = 
 gs.course_info_by_code = 
 gs.info_loaded.emit()
