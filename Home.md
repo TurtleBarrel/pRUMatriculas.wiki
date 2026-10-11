@@ -3,5 +3,10 @@
 pRUMatriculas is made in Godot 4.7. Later versions of Godot may also work.
 
 
-Just want to adapt the application to work with your course information file format? Get started here:
-[Adapting pRUMatriculas to different file formats](    )
+## Adapting pRUMatriculas to a different file format
+pRUMatriculas works by reading a file containing the information of all the course sections for a given semester. The application as is requires this file to have a specific format, but it can be adapted to work with different ones. You can find more information on this below:
+<br>[Adapting pRUMatriculas to different file formats](    )
+
+## Learn how it works
+Explaining the inner workings of pRUMatriculas is the purpose of this wiki. You can get started below:
+<br>[Get started](     )
