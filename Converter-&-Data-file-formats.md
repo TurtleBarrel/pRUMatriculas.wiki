@@ -25,40 +25,26 @@ The global script `gs` contains two variables set by the converter script: `cour
 
 ```
 {
-	'math': {
-		'math 101': {
-			'subject':'', 
-			'name':'', 
+	'MATH': {
+		'MATH 101': {
+			'subject':'MATH', 
+			'name':'Pre-calculus I', 
 			'sections':{
-				'010': {
-					'rooms': ['',''],
-					'days': ['',''],
-					'times': ['',''],
-					'creds': '',
-					'prof': ['',''],
-					'cap': '',
+				'046': {
+					'rooms': ['I-312','M-109'],
+					'days': ['MWF','T'],
+					'times': ['10:30-11:20am','1:00-4:00pm'],
+					'creds': '4',
+					'prof': ['John Doe','Jane Doe'],
+					'cap': '45',
 					'async': false,
-					'times_num': [{},{}],
-					'days_num':[[],[]]
-				},
-				'020': {
-					'rooms':[],
-					'days':[],
-					'times':[],
-					'creds':'',
-					'prof':[],
-					'cap':'',
-					'async':false,
-					'times_num':[{}],
-					'days_num':[{}]}
-						
+					'times_num': [{'start':10.5,'end':11.3333},{'start':13.0,'end':16.0}],
+					'days_num':[[1,3,5],[4]]
 				}
-			},
-				
-				
-			'math 102': {}
+			}
 		}
 	}
+}
 ```
 
 
