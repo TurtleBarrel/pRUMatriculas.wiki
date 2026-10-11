@@ -1,0 +1,2 @@
+# Intro
+The use of pRUMatriculas requires a file which contains all the course information in a specific format. However, the use of different file formats requires a change in only one script: `converter_basic.gd`
