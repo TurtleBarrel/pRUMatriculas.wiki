@@ -11,7 +11,9 @@ The use of pRUMatriculas requires a file which contains the information of all t
 - (Optional) Invalid file detection: It is highly recommended for the function to check the validity of the selected file. This will prevent the application from crashing when an invalid file is selected. If the file is invalid, call `files.invalid_file_loaded.emit()`. The rest of the actions the function must do should only happen if the file is found to be valid.
 
 - The function must call the following functions in order:
-  - `gs.clear_courses()`, `files.save_data_file_path("file_path")`, `gs.data_title_set.emit(Title:String)`. This title may be left as an empty `String`
+  - `gs.clear_courses()`
+  - `files.save_data_file_path("file_path")`
+  - `gs.data_title_set.emit(title:String)`. The `title` argument may be an empty `String`.
   - 
 
 gs.course_info_by_subject = 
