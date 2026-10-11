@@ -16,7 +16,74 @@ The use of pRUMatriculas requires a file which contains the information of all t
   - `files.save_data_file_path(file_path)`. The `file_path` argument given to this function must be the same file path `String` given to the `create_dicts` function.
   - `gs.data_title_set.emit(title)`. The `title` argument is a `String` of the name of the semester for which the data file holds the data. It may be an empty `String`.
 
-- **Course dictionaries**: The function must create two dictionaries and give them as values to two variables in the global script `gs`. These are `gs.course_info_by_subject` and `gs.course_info_by_code`. Their formats are specified below:
+- **Course dictionaries**: The function must create two dictionaries and give them as values to two variables in the global script `gs`. These are `gs.course_info_by_subject` and `gs.course_info_by_code`. Their formats are specified in the next section.
+
+- **Finished loading signal**: Once the course dictionaries are set in `gs`, call `gs.info_loaded.emit()`
+
+### Course dictionaries
+The global script `gs` contains two variables set by the converter script: `course_info_by_subject` and `course_info_by_code`. These variables are dictionaries that contain all the course information the application needs.
+
+```
+{
+	'math': {
+		'math 101': {
+			'subject':'', 
+			'name':'', 
+			'sections':{
+				'010': {
+					'rooms': ['',''],
+					'days': ['',''],
+					'times': ['',''],
+					'creds': '',
+					'prof': ['',''],
+					'cap': '',
+					'async': false,
+					'times_num': [{},{}],
+					'days_num':[[],[]]
+				},
+				'020': {
+					'rooms':[],
+					'days':[],
+					'times':[],
+					'creds':'',
+					'prof':[],
+					'cap':'',
+					'async':false,
+					'times_num':[{}],
+					'days_num':[{}]}
+						
+				}
+			},
+				
+				
+			'math 102': {}
+		}
+	}
+```
 
 
-gs.info_loaded.emit()
+
+```mermaid
+---
+config:
+     layoutDirection: TB
+---
+erDiagram
+course_info_by_subject {
+Key Value "Description"
+subject1 subject1_dict "Dictionary of all courses in subject1"
+subject2 subject2_dict "Dictionary of all courses in subject2"
+}
+
+subject_dict {
+code1 course1_dict "Dictionary of course 1's info"
+code2 course2_dict "Dictionary of course 2's info"
+}
+
+course_dict {
+subject subject_string "String of the course's subject (the key in course_info_by_subject)"
+name course_name "The course's name"
+sections sections_dict "Dictionary containing the information for all of the course's sections"
+}
+```
+
