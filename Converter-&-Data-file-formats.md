@@ -90,7 +90,7 @@ Course dictionaries hold all the course information required by the application.
 - Key: "sections" / Value: A `Dictionary` with all of the course's section codes as keys. The values are those sections' respective dictionaries. Details below.
 
 ## Section dictionaries
-Section dictionaries hold all the section information required bt the application. As some sections may include time blocks with different details, many of the values are Arrays with a value for each time block. A "time block" here refers to a group of days where the class is given at the same hour. 
+Section dictionaries hold all the section information required bt the application. As some sections may include time blocks with different details, many of the values are Arrays with a value for each time block. A "time block" here refers to a group of days where the class is given at the same hour. The arrays must all have the same number of values in them, one for each time block.
 <br>For example, a course section given at 10:30-11:20am on Mondays and Wednesdays, and 1:00-2:15pm on Fridays, would have two time blocks. In this example, the section has 3 credits, a capacity for 30 students, and both time blocks have the same classroom (I-312) and professor (John Doe).
 <br>Section dictionaries have the following key/value pairs:
 
@@ -108,6 +108,7 @@ Section dictionaries hold all the section information required bt the applicatio
 
 - Key: "prof" / Value: An `Array` containing a `String` for the professor of each time block.
   - "prof" `Array` for the given example: `["John Doe", "John Doe"]`
+  - If desired, when all time blocks have the same professor, one value in the `Array` may hold the professor's name, and the rest can be empty strings.
 
 - Key: "cap" / Value: A `String` with the capacity of section (how many students can take it). May be set to an empty `String` if unknown.
   - "cap" `String` for the given example: `"30"`
