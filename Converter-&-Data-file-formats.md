@@ -85,7 +85,7 @@ The first level is a `Dictionary` with the following key/value pairs:
 
 ## Course dictionaries
 Course dictionaries hold all the course information required by the application. They have the following key/value pairs:
-- Key: "subject" / Value: A `String` with the course's subject (e.g., for the course BIOL 101, the value would be "BIOL"). Case-insensitive for function, but best kept uniform as they are displayed
+- Key: "subject" / Value: A `String` with the course's subject (e.g., for the course BIOL 101, the value would be "BIOL"). Case-insensitive, application will turn them all to uppercase.
 - Key: "name" / Value: A `String` with the course's name (e.g., for MATH 101, "Pre-calculus I")
 - Key: "sections" / Value: A `Dictionary` with all of the course's section codes as keys. The values are those sections' respective dictionaries. Details below.
 
