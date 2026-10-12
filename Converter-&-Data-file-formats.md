@@ -77,28 +77,3 @@ This example contains one subject (MATH) with one course (MATH 101) with one sec
 ```
 
 
-
-```mermaid
----
-config:
-     layoutDirection: TB
----
-erDiagram
-course_info_by_subject {
-Key Value "Description"
-subject1 subject1_dict "Dictionary of all courses in subject1"
-subject2 subject2_dict "Dictionary of all courses in subject2"
-}
-
-subject_dict {
-code1 course1_dict "Dictionary of course 1's info"
-code2 course2_dict "Dictionary of course 2's info"
-}
-
-course_dict {
-subject subject_string "String of the course's subject (the key in course_info_by_subject)"
-name course_name "The course's name"
-sections sections_dict "Dictionary containing the information for all of the course's sections"
-}
-```
-
