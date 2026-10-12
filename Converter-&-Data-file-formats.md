@@ -23,7 +23,7 @@ The use of pRUMatriculas requires a file which contains the information of all t
 ### Course dictionaries
 The global script `gs` contains two variables set by the converter script: `course_info_by_subject` and `course_info_by_code`. These variables are dictionaries that contain all the course information the application needs.
 
-- `course_info_by_code`: This `Dictionary` is what the data file holds as JSON when formatted the way the default `converter_basic.gd` script accepts.
+- `course_info_by_code`: This `Dictionary` is part of what's stored in the data file as JSON when formatted the way the default `converter_basic.gd` script accepts.
 This example contains one course (MATH 101) with one section (MATH). More information on each value in the dictionaries is found in the **Data file formats** section of this page.
 ```gdscript
 {
