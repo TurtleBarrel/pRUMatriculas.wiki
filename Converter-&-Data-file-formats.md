@@ -24,7 +24,7 @@ The use of pRUMatriculas requires a file which contains the information of all t
 The global script `gs` contains two variables set by the converter script: `course_info_by_subject` and `course_info_by_code`. These variables are dictionaries that contain all the course information the application needs.
 
 - `course_info_by_code`: This `Dictionary` is part of what's stored in the data file as JSON when formatted the way the default `converter_basic.gd` script accepts.
-This example contains one course (MATH 101) with one section (MATH). More information on each value in the dictionaries is found in the **Data file formats** section of this page. The `'subject'` value must be all upper-case.
+This example contains one course (MATH 101) with one section (MATH). More information on each value in the dictionaries is found in the **Data file formats** section of this page. The `'subject'` value and the course code keys must be all upper-case.
 ```gdscript
 {
 	'MATH 101': {
@@ -75,13 +75,14 @@ This example contains one subject (MATH) with one course (MATH 101) with one sec
 	}
 }
 ```
+
 # Data file formats
 The file accepted by the default `converter_basic.gd` script is a JSON file containing a series of nested dictionaries. 
 
 ## First-level dictionary
 The first level is a `Dictionary` with the following key/value pairs:
 - Key: "title" / Value: A `String` with the file's semester (e.g. "Fall semester 2026-2027")
-- Key: "data" / Value: A `Dictionary` with all of the course codes as keys. The values are those courses' respective dictionaries. Details below.
+- Key: "data" / Value: A `Dictionary` with all of the course codes as keys (case-insensitive, will all be turned upper-case). The values are those courses' respective dictionaries. Details below.
 
 ## Course dictionaries
 Course dictionaries hold all the course information required by the application. They have the following key/value pairs:
