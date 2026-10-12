@@ -23,6 +23,33 @@ The use of pRUMatriculas requires a file which contains the information of all t
 ### Course dictionaries
 The global script `gs` contains two variables set by the converter script: `course_info_by_subject` and `course_info_by_code`. These variables are dictionaries that contain all the course information the application needs.
 
+- `course_info_by_code`: This `Dictionary` is what the data file holds as JSON when formatted the way the default `converter_basic.gd` script accepts.
+This example contains one course (MATH 101) with one section (MATH). More information on each value in the dictionaries is found in the **Data file formats** section of this page.
+```gdscript
+{
+	'MATH 101': {
+		'subject':'MATH', 
+		'name':'Pre-calculus I', 
+		'sections':{
+			'046': {
+				'rooms': ['I-312','M-109'],
+				'days': ['MWF','T'],
+				'times': ['10:30-11:20am','1:00-4:00pm'],
+				'creds': '4',
+				'prof': ['John Doe','Jane Doe'],
+				'cap': '45',
+				'async': false,
+				'times_num': [{'start':10.5,'end':11.3333},{'start':13.0,'end':16.0}],
+				'days_num':[[1,3,5],[4]]
+			}
+		}
+	}
+}
+
+```
+
+
+
 - `course_info_by_subject`: This `Dictionary` has each subject as a key, and the value of each subject key is another `Dictionary`: a subset of `course_info_by_code` containing only that subject's courses.
 This example contains one subject (MATH) with one course (MATH 101) with one section (046). 
 ```gdscript
