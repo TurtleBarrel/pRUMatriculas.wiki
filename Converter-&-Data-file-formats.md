@@ -18,7 +18,7 @@ The use of pRUMatriculas requires a file which contains the information of all t
 
 - **Course dictionaries**: The function must create two dictionaries and give them as values to two variables in the global script `gs`. These are `gs.course_info_by_subject` and `gs.course_info_by_code`. Their formats are specified in the next section.
 
-- **Finished loading signal**: Once the course dictionaries are set in `gs`, call `gs.info_loaded.emit()`
+- **Finished loading signal**: Once the course dictionaries are set in `gs`, the function must call `gs.info_loaded.emit()`
 
 ### Course dictionaries
 The global script `gs` contains two variables set by the converter script: `course_info_by_subject` and `course_info_by_code`. These variables are dictionaries that contain all the course information the application needs.
