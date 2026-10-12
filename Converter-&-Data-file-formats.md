@@ -24,7 +24,7 @@ The use of pRUMatriculas requires a file which contains the information of all t
 The global script `gs` contains two variables set by the converter script: `course_info_by_subject` and `course_info_by_code`. These variables are dictionaries that contain all the course information the application needs.
 
 - `course_info_by_code`: This `Dictionary` is part of what's stored in the data file as JSON when formatted the way the default `converter_basic.gd` script accepts.
-This example contains one course (MATH 101) with one section (MATH). More information on each value in the dictionaries is found in the **Data file formats** section of this page.
+This example contains one course (MATH 101) with one section (MATH). More information on each value in the dictionaries is found in the **Data file formats** section of this page. The `'subject'` value must be all upper-case.
 ```gdscript
 {
 	'MATH 101': {
@@ -50,7 +50,7 @@ This example contains one course (MATH 101) with one section (MATH). More inform
 
 
 
-- `course_info_by_subject`: This `Dictionary` has each subject as a key, and the value of each subject key is another `Dictionary`: a subset of `course_info_by_code` containing only that subject's courses.
+- `course_info_by_subject`: This `Dictionary` has each subject (all upper-case) as a key, and the value of each subject key is another `Dictionary`: a subset of `course_info_by_code` containing only that subject's courses.
 This example contains one subject (MATH) with one course (MATH 101) with one section (046). 
 ```gdscript
 {
@@ -76,4 +76,29 @@ This example contains one subject (MATH) with one course (MATH 101) with one sec
 }
 ```
 # Data file formats
+The file accepted by the default `converter_basic.gd` script is a JSON file containing a series of nested dictionaries. 
+
+## First-level dictionary
+The first level is a `Dictionary` with the following key/value pairs:
+- Key: "title" / Value: A `String` with the file's semester (e.g. "Fall semester 2026-2027")
+- Key: "data" / Value: A `Dictionary` with all of the course codes as keys. The values are those courses' respective dictionaries. Details below.
+
+## Course dictionaries
+Course dictionaries hold all the course information required by the application. They have the following key/value pairs:
+- Key: "subject" / Value: A `String` with the course's subject (e.g., for the course BIOL 101, the value would be "BIOL"). Case-insensitive for function, but best kept uniform as they are displayed
+- Key: "name" / Value: A `String` with the course's name (e.g., for MATH 101, "Pre-calculus I")
+- Key: "sections" / Value: A `Dictionary` with all of the course's section codes as keys. The values are those sections' respective dictionaries. Details below.
+
+## Section dictionaries
+Section dictionaries hold all the section information required bt the application. As some sections may include time blocks with different details, many of the values are Arrays with a value for each time block. A "time block" here refers to a group of days where the class is given at the same hour. For example, a course section given at 10:30-11:20am on Mondays and Wednesdays, and 1:00-2:15pm on Fridays, would have two time blocks.
+They have the following key/value pairs:
+- Key: "rooms" / Value: An `Array` containing a `String` for the classroom number of each time block in the section.
+- Key: "days" / Value: An `Array` containing a `String` for the days where each time block is taken. For the example given, ['MW', 'F'].
+- Key: "times" / Value: An `Array` containing a `String` for the start/end time of each time block. For the example given, ['10:30-11:20am','1:00-2:15pm'].
+- Key: "creds" / Value: A `String` with the number of credits for the course.
+- Key: "prof" / Value: An `Array` containing a `String` for the professor of each time block.
+- Key: "cap" / Value: A `String` with the capacity of section (how many students can take it). May be set to an empty `String` if unknown.
+- Key: "async" / Value:
+- Key: "times_num" / Value:
+- Key: "days_num" / Value:
 
