@@ -106,8 +106,8 @@ Section dictionaries hold all the section information required bt the applicatio
 - Key: "creds" / Value: A `String` with the number of credits for the course.
   - "creds" `String` for the given example: `"3"`
 
-- Key: "prof" / Value: An `Array` containing a `String` for the professor of each time block.
-  - "prof" `Array` for the given example: `["John Doe", "John Doe"]`
+- Key: "profs" / Value: An `Array` containing a `String` for the professor of each time block.
+  - "profs" `Array` for the given example: `["John Doe", "John Doe"]`
   - If desired, when all time blocks have the same professor, one value in the `Array` may hold the professor's name, and the rest can be empty strings.
 
 - Key: "cap" / Value: A `String` with the capacity of section (how many students can take it). May be set to an empty `String` if unknown.
