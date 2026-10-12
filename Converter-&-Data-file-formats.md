@@ -90,15 +90,37 @@ Course dictionaries hold all the course information required by the application.
 - Key: "sections" / Value: A `Dictionary` with all of the course's section codes as keys. The values are those sections' respective dictionaries. Details below.
 
 ## Section dictionaries
-Section dictionaries hold all the section information required bt the application. As some sections may include time blocks with different details, many of the values are Arrays with a value for each time block. A "time block" here refers to a group of days where the class is given at the same hour. For example, a course section given at 10:30-11:20am on Mondays and Wednesdays, and 1:00-2:15pm on Fridays, would have two time blocks.
-They have the following key/value pairs:
+Section dictionaries hold all the section information required bt the application. As some sections may include time blocks with different details, many of the values are Arrays with a value for each time block. A "time block" here refers to a group of days where the class is given at the same hour. 
+<br>For example, a course section given at 10:30-11:20am on Mondays and Wednesdays, and 1:00-2:15pm on Fridays, would have two time blocks. In this example, the section has 3 credits, a capacity for 30 students, and both time blocks have the same classroom (I-312) and professor (John Doe).
+<br>Section dictionaries have the following key/value pairs:
+
 - Key: "rooms" / Value: An `Array` containing a `String` for the classroom number of each time block in the section.
-- Key: "days" / Value: An `Array` containing a `String` for the days where each time block is taken. For the example given, ['MW', 'F'].
-- Key: "times" / Value: An `Array` containing a `String` for the start/end time of each time block. For the example given, ['10:30-11:20am','1:00-2:15pm'].
+  - "rooms" `Array` for the given example: `["I-312","I-312"]`
+
+- Key: "days" / Value: An `Array` containing a `String` for the days where each time block is taken. 
+  - "days" `Array` for the given example: `['MW', 'F']`
+
+- Key: "times" / Value: An `Array` containing a `String` for the start/end time of each time block.
+  - "times" `Array` for the given example: `['10:30-11:20am','1:00-2:15pm']`
+
 - Key: "creds" / Value: A `String` with the number of credits for the course.
+  - "creds" `String` for the given example: `"3"`
+
 - Key: "prof" / Value: An `Array` containing a `String` for the professor of each time block.
+  - "prof" `Array` for the given example: `["John Doe", "John Doe"]`
+
 - Key: "cap" / Value: A `String` with the capacity of section (how many students can take it). May be set to an empty `String` if unknown.
-- Key: "async" / Value:
-- Key: "times_num" / Value:
-- Key: "days_num" / Value:
+  - "cap" `String` for the given example: `"30"`
+
+- Key: "async" / Value: A `bool` indicating whether the section is asynchronous or not.
+  - "async" `bool` for the given example: `false`
+
+- Key: "times_num" / Value: An `Array` containing a `Dictionary` for each time block. The dictionaries has the following key/value pairs:
+  - Key: "start" / Value: A `float` of the time block's start time.
+  - Key: "end" / Value: A `float` of the time block's end time.
+  - The `float` value for a time takes its 24 hour format and divides the minutes by 60.
+  - "times_num" `Array` for the given example: `[{"start"10.5:,"end":11.3333},{"start":13.0,"end":14.25}]`
+
+- Key: "days_num" / Value: An `Array` with another `Array` for the days of each time block. Sunday has a value of 0, Monday of 1, and so on.
+  - "days_num" `Array` for the given example: `[[1,3],[5]]`
 
