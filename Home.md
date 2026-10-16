@@ -9,4 +9,4 @@ pRUMatriculas works by reading a file containing the information of all the cour
 
 ## Learn how it works
 Explaining the inner workings of pRUMatriculas is the purpose of this wiki. You can get started below:
-<br>[Get started](     )
+<br>[Get started](     ) (This part of the wiki is not built yet)
