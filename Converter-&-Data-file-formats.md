@@ -7,6 +7,8 @@ The use of pRUMatriculas requires a file which contains the information of all t
 ## Converter requirements
 - **File filter variable**: A `String` variable with the name `file_filter_string`. This `String` will serve as the filter for the file dialogue when the user is selecting the file. By default, it is set to `'*.json'`. May be left as an empty `String` if no filter is desired.
 
+- **Update-detection link**: A `String` variable set to the GitHub releases API URL. Can be set as an empty `String` if you don't want the app to check for updates. If you want the app to detect updates based on the releases for this repository, the URL should be `https://api.github.com/repos/TurtleBarrel/pRUMatriculas/releases/latest`.
+
 - **Create Dictionaries function**: a function called `create_dicts` which takes the file's path as a `String` parameter. Everything the script does will be inside this function.
 
 - (Optional) **Invalid file detection**: It is highly recommended for the function to check the validity of the selected file. This will prevent the application from crashing when an invalid file is selected. If the file is invalid, call `files.invalid_file_loaded.emit()`. The rest of the actions the function must do should only happen if the file is found to be valid.
