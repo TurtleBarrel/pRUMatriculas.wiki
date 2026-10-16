@@ -14,11 +14,11 @@ The use of pRUMatriculas requires a file which contains the information of all t
 - **Update detection link**: A `String` variable with the name `release_url` set to a latest-release GitHub REST API URL. The app will use this URL to check for new releases. Can be set as an empty `String` if you don't want the app to check for updates. If you want the app to detect updates based on the releases for this repository, the URL should be `https://api.github.com/repos/TurtleBarrel/pRUMatriculas/releases/latest`.
   - If you are checking for updates, the `website_url` variable should link to a website where you can find the updated application.
 
-- **Create Dictionaries function**: a function called `create_dicts` which takes the file's path as a `String` parameter. Everything the script does will be inside this function.
+- **Create Dictionaries function**: a function called `create_dicts` which takes the file's path as a `String` parameter. Everything the script does will be inside this function. Any mention of "the function" in this page refers to this function.
 
 - (Optional) **Invalid file detection**: It is highly recommended for the function to check the validity of the selected file. This will prevent the application from crashing when an invalid file is selected. If the file is invalid, call `files.invalid_file_loaded.emit()`. The rest of the actions the function must do should only happen if the file is found to be valid.
 
-- The function must call the following functions in order:
+- The function must call the following other functions in order:
   - `gs.clear_courses()`
   - `files.save_data_file_path(file_path)`. The `file_path` argument given to this function must be the same file path `String` given to the `create_dicts` function.
   - `gs.data_title_set.emit(title)`. The `title` argument is a `String` of the name of the semester for which the data file holds the data. It may be an empty `String`.
