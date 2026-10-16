@@ -7,7 +7,12 @@ The use of pRUMatriculas requires a file which contains the information of all t
 ## Converter requirements
 - **File filter variable**: A `String` variable with the name `file_filter_string`. This `String` will serve as the filter for the file dialogue when the user is selecting the file. By default, it is set to `'*.json'`. May be left as an empty `String` if no filter is desired.
 
-- **Update-detection link**: A `String` variable set to the GitHub releases API URL. Can be set as an empty `String` if you don't want the app to check for updates. If you want the app to detect updates based on the releases for this repository, the URL should be `https://api.github.com/repos/TurtleBarrel/pRUMatriculas/releases/latest`.
+- **Website button visibility**: A `bool` variable with the name `website_button_active` that determines whether the "Visit website" button in the courses list should be visible.
+
+- **Website URL**: A `String` variable with the name `website_url` which holds the URL for the website used by the "Visit website" button in the courses list and in the "update detected" popup. Can be set as an empty `String` if `website_button_active` is set to `false` and the app is set to not check for updates.
+
+- **Update detection link**: A `String` variable with the name `release_url` set to a latest-release GitHub REST API URL. The app will use this URL to check for new releases. Can be set as an empty `String` if you don't want the app to check for updates. If you want the app to detect updates based on the releases for this repository, the URL should be `https://api.github.com/repos/TurtleBarrel/pRUMatriculas/releases/latest`.
+  - If you are checking for updates, the `website_url` variable should link to a website where you can find the updated application.
 
 - **Create Dictionaries function**: a function called `create_dicts` which takes the file's path as a `String` parameter. Everything the script does will be inside this function.
 
