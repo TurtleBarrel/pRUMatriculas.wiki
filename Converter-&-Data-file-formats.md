@@ -87,7 +87,7 @@ This example contains one subject (MATH) with one course (MATH 101) with one sec
 The file accepted by the default `converter_basic.gd` script is a JSON file containing a series of nested dictionaries. 
 
 ## First-level dictionary
-The first level is a `Dictionary` with the following key/value pairs:
+Everything the data files contain will be in one `Dictionary` with the following key/value pairs:
 - Key: "title" / Value: A `String` with the file's semester (e.g. "Fall semester 2026-2027")
 - Key: "data" / Value: A `Dictionary` with all of the course codes as keys (case-insensitive, will all be turned upper-case). The values are those courses' respective dictionaries. Details below.
 
