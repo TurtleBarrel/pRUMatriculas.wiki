@@ -5,7 +5,9 @@ The use of pRUMatriculas requires a file which contains the information of all t
 `converter_basic.gd` is a global script, and is the only script which interacts with the contents of the data file. It handles loading the file, parsing its contents, and converting the data into the format used by the application. The converter script included in this repository works for the file format specified in the next section. If you want to make your own converter to use your own file format, there are a few requirements it must fulfill.
 
 ## Converter requirements
-- **File filter variable**: A `String` variable with the name `file_filter_string`. This `String` will serve as the filter for the file dialogue when the user is selecting the file. By default, it is set to `'*.json'`. May be left as an empty `String` if no filter is desired.
+- **File filter**: A `String` variable with the name `file_filter_string`. This `String` will serve as the filter for the file dialogue when the user is selecting the file. By default, it is set to `'*.json'`. May be left as an empty `String` if no filter is desired.
+
+- **Day letters**: An `Array` variable containing a `String` of the shorthand letters used for each day of the week. Starts on Sunday, ends on Saturday. These are used in the day filter buttons and should ideally match those used by your course sections. e.g., `['Su','M','T','W','R','F','S']`
 
 - **Website button visibility**: A `bool` variable with the name `website_button_active` that determines whether the "Visit website" button in the courses list should be visible.
 
