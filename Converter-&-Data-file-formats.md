@@ -2,7 +2,7 @@
 The use of pRUMatriculas requires a file which contains the information of all the course sections in a specific format. This file will be referred to as "the data file." However, the use of different file formats requires a change in only one script: `converter_basic.gd`
 
 # The converter
-`converter_basic.gd` is a global script, and is the only script which interacts with the contents of the data file. It handles loading the file, parsing its contents, and converting the data into the format used by the application. The converter script included in this repository works for the file format specified in the next section. If you want to make your own converter to use your own file format, there are a few requirements it must fulfill.
+`converter_basic.gd` is a global script, and is the only script which interacts with the contents of the data file. It handles loading the file, parsing its contents, and converting the data into the format used by the application. The converter script included in this repository works for the file format specified in the next section. If you want to make your own converter to use your own file format, there are a few requirements it must fulfill. This script can have any name, but it must be set as a global variable in the project settings with the name `converter`.
 
 ## Converter requirements
 - **File filter**: A `String` variable with the name `file_filter_string`. This `String` will serve as the filter for the file dialogue when the user is selecting the file. By default, it is set to `'*.json'`. May be left as an empty `String` if no filter is desired.
